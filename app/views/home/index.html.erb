@@ -1,0 +1,38 @@
+<h1 class="text-center">Welcome to Maverick Ticketing Services</h1>
+<br>
+
+<% if user_signed_in? %>
+  <% if current_user.user_type == 'passenger' %>
+    <h4 class="text-center">Currently viewing as Passenger</h4>
+  <% elsif current_user.user_type == USER_TYPE_ADMIN %>
+    <h4 class="text-center">Currently viewing as Admin</h4>
+  <% else %>
+    <h4> Invalid credentials </h4>
+  <% end %>
+  <%= image_tag("train.svg", :alt => "", class: "img-fluid", width: 400, height: 400) %>
+
+  <h4 class="text-center" style="color: darkorange"><u>Bonus Functionalities</u></h4>
+
+  <div>
+    <% if current_user.user_type == USER_TYPE_ADMIN %>
+<!--      <button class="btn btn-primary m-3"></button>-->
+      <%= link_to "Search all passengers travelling in a train", admin_users_path, class: "btn btn-outline-primary m-3" %>
+  <% end %>
+    <%= link_to "Book tickets for a friend!", trains_path, class: "btn btn-outline-primary m-3" %>
+
+  </div>
+  <div>
+    <p>
+      Team: Maverick (OODD project-2) <br>
+      Chandana Mallu <br>
+      Chirag Bheemaiah Palanganda Karumbaiah <br>
+      Saikrishna Rajaraman<br>
+    </p>
+  </div>
+<% else %>
+
+  <div class="container text-center mt-5">
+      <%= link_to 'Sign In', new_user_session_path, class: "btn btn-outline-secondary" %>
+      <%= link_to 'Register', new_user_registration_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

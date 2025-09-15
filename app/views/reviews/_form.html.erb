@@ -1,0 +1,34 @@
+<%= form_with(model: review) do |form| %>
+  <%= form.hidden_field :train_id, value: @train.id %>
+  <%= form.hidden_field :user_id, value: @user.id %>
+  <% if review.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(review.errors.count, "error") %> prohibited this review from being saved:</h2>
+
+      <ul>
+        <% review.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <table class="table table-striped table-bordered table-hover col-sm">
+    <tr>
+      <td><%= form.label :train_number, style: "display: block" %></td>
+      <td><%= form.label @review.train.train_number %></td>
+    </tr>
+    <tr>
+      <td><%= form.label :rating, style: "display: block" %></td>
+      <td><%= form.select :rating, [0,1,2,3,4,5] %></td>
+    </tr>
+    <tr>
+      <td><%= form.label :feedback, style: "display: block" %></td>
+      <td><%= form.text_field :feedback %></td>
+    </tr>
+  </table>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

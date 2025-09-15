@@ -1,0 +1,80 @@
+<h1>New ticket</h1>
+
+<% if flash[:error].present? %>
+  <div class="alert alert-danger">
+    <%= flash[:error] %>
+  </div>
+<% end %>
+
+<% if flash[:errors].present? %>
+  <div class="alert alert-danger">
+    <ul>
+      <% flash[:errors].each do |error| %>
+        <li><%= error %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_for(@ticket) do |f| %>
+  <%= f.hidden_field :train_id, value: @train.id %>
+  <%= f.hidden_field :confirmation_number, value: generate_confirmation_number %>
+  <br>
+  <table class="table table-striped table-bordered table-hover">
+    <tr>
+      <td><%= f.label :train_number, style: "display: block" %></td>
+      <td><%= f.label @train.train_number %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :departure_station, style: "display:block" %></td>
+      <td><%= f.label @train.departure_station %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :termination_station, style: "display:block" %></td>
+      <td><%= f.label @train.termination_station %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :departure_date, style: "display:block" %></td>
+      <td><%= f.label @train.departure_date %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :departure_time, style: "display:block" %></td>
+      <td><%= f.label @train.departure_time %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :arrival_date, style: "display:block" %></td>
+      <td><%= f.label @train.arrival_date %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :arrival_time, style: "display:block" %></td>
+      <td><%= f.label @train.arrival_time %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :ticket_price, style: "display:block" %></td>
+      <td>$<%= @train.ticket_price %></td>
+    </tr>
+    <tr>
+      <td><%= f.label :count, style: "display:block" %></td>
+      <td><%= f.number_field :count, id: "ticket-count" %></td>
+    </tr>
+
+    <% if @is_friend_booking %>
+      <tr>
+        <td><%= f.label "Friend Email", style: "display:block" %></td>
+        <td><%= f.email_field :friend_email, id: "friend-email" %></td>
+      </tr>
+    <% end %>
+
+  </table>
+  <div>
+
+  </div>
+
+  <div>
+    <%= f.submit class: "btn btn-primary m-3" %>
+  </div>
+
+  <div>
+    <%= link_to "Back to tickets", tickets_path %>
+  </div>
+<% end %>

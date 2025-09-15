@@ -1,0 +1,18 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @ticket.train %>
+
+<p>
+  <b>Count : </b> <%= @ticket.count %>
+</p>
+<p>
+  <b>Total Ticket Price : </b> <%= @ticket.price %>
+</p>
+<p>
+  <b>Confirmation Number : </b> <%= @ticket.confirmation_number %>
+</p>
+
+<div>
+  <%= link_to "Back to Trains", trains_path %>
+  <%= button_to "Cancel Ticket", @ticket, method: :delete %>
+</div>

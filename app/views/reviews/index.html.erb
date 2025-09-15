@@ -1,0 +1,46 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Reviews</h1>
+
+<%= form_tag reviews_path, method: 'get' do |form| %>
+  <%= hidden_field_tag "filter_applied", true %>
+  <label for="reviews_by_user" class="m-3">Enter username: </label>
+  <input type="text" name="user_name" id="reviews_by_user" class="m-3">
+
+  <label for="reviews_for_train" class="m-3">Enter train number: </label>
+  <input type="text" name="train_number" id="reviews_for_train" class="m-3">
+
+
+  <%= submit_tag 'Search', class: "btn btn-outline-success m-3" %>
+<% end %>
+
+<table class="table table-striped table-bordered table-hover table-sm">
+  <thead class="table-dark">
+  <tr>
+    <th>User Name</th>
+    <th>Train Number</th>
+    <th>Rating</th>
+    <th>Feedback</th>
+    <th>Show</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @reviews.each do |review| %>
+    <tr>
+      <td><%= review.user.name %></td>
+      <td><%= review.train.train_number %></td>
+      <td><%= review.rating %></td>
+      <td><%= review.feedback %></td>
+      <td><%= link_to "Show this review", review, class: "btn btn-primary m-3" %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<!--<div id="reviews">-->
+  <%# @reviews.each do |review| %>
+    <%#= render review %>
+    <%#= link_to "Show this review", review %>
+  <%# end %>
+<!--</div>-->

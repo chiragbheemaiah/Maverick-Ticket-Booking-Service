@@ -1,0 +1,28 @@
+<div id="<%= dom_id review %>">
+
+  <table class="table table-border table-sm mx-auto" style="margin: auto">
+    <thead>
+      <tr>
+        <th> </th>
+        <th> </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <td><strong>Train number:</strong></td>
+          <td><%= @review.train.train_number %></td>
+      </tr>
+      <tr>
+          <td><strong>Rating:</strong></td>
+          <td><%= review.rating.to_i.times do %>
+            <i class="bi bi-star-fill"></i>
+          <% end %></td>
+      </tr>
+      <tr>
+        <td><strong>Feedback:</strong></td>
+        <td><%= review.feedback %></td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
